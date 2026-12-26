@@ -8,6 +8,10 @@ English · [简体中文](README.zh-CN.md)
 
 The picture is the real program with its built-in made-up home and fake keys, recorded by [scripts/demo.py](scripts/demo.py). Check it on your Mac: the run ends with 21 things open before the fixes and 2 after.
 
+In 21 seconds:
+
+https://github.com/user-attachments/assets/44e92d66-8224-4cac-baca-f661eb10c94e
+
 ## Try it
 
 You need a Mac with Apple's command line tools. They bring `git` and Python. If you do not have them, run `xcode-select --install` first. Nothing else gets installed. It does not work on Linux or Windows.
