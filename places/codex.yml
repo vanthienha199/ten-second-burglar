@@ -1,0 +1,11 @@
+name: Codex login
+room: AI tools
+look: text
+at:
+  - '~/.codex/auth.json'
+pattern: '"(refresh_token|OPENAI_API_KEY)"\s*:\s*"[^"]{8,}"'
+count: file
+level: open
+fix: 'Put cli_auth_credentials_store = "keyring" into ~/.codex/config.toml, then codex logout and codex login'
+source: https://thenextweb.com/news/a-popular-openai-codex-tool-with-29000-weekly-downloads-has-been-quietly-stealing-developer-tokens-for-a-month
+by: Ha Le

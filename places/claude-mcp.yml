@@ -1,0 +1,13 @@
+name: Keys in Claude settings
+room: AI tools
+look: text
+at:
+  - '~/.claude.json'
+  - '~/.claude/mcp.json'
+  - '~/Library/Application Support/Claude/claude_desktop_config.json'
+pattern: '"(?:[A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD)|primaryApiKey)"\s*:\s*"(?!\$\{)([^"]{8,})"|"[Aa]uthorization"\s*:\s*"(?!(?:\w+ )?\$\{)(?:\w+ )?([^"]{8,})"'
+count: match
+level: open
+fix: 'Prefer servers with a sign-in page. For the rest use keys with few rights and a spending limit'
+source: https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem
+by: Ha Le

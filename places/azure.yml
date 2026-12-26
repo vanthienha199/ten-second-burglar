@@ -1,0 +1,12 @@
+name: Azure logins
+room: Cloud
+look: text
+at:
+  - '~/.azure/msal_token_cache.json'
+  - '~/.azure/accessTokens.json'
+pattern: '"(refresh_?[tT]oken|RefreshToken)"\s*:'
+count: file
+level: open
+fix: 'az logout when you are done'
+source: https://github.com/BerriAI/litellm/issues/24512
+by: Ha Le

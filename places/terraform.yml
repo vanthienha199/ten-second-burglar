@@ -1,0 +1,11 @@
+name: Terraform tokens
+room: Cloud
+look: text
+at:
+  - '~/.terraform.d/credentials.tfrc.json'
+pattern: '"token"\s*:\s*"([^"]{8,})"'
+count: match
+level: open
+fix: 'terraform logout, then delete the token on the website too'
+source: https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem
+by: Ha Le

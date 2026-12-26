@@ -1,0 +1,17 @@
+name: Secrets in shell startup files
+room: Shell
+look: text
+at:
+  - '~/.zshrc'
+  - '~/.zprofile'
+  - '~/.zshenv'
+  - '~/.bashrc'
+  - '~/.bash_profile'
+  - '~/.profile'
+pattern: '(?m)^[ \t]*export\s+[A-Z0-9_]*(?:TOKEN|SECRET|PASSWORD|API_?KEY)[A-Z0-9_]*=[\"'']?(?!(?i:your|change|example|xxx|test|dummy|todo|placeholder)|[\"''$<{#])([^\s\"'';]{8,})'
+count: match
+level: open
+fix: 'Every program you start gets these. Load a key only in the project that needs it'
+# The report names .zshrc, which this thief copies. The other files here do the same job for other shells
+source: https://www.zscaler.com/blogs/security-research/claudefix-shared-claude-chats-meet-clickfix
+by: Ha Le

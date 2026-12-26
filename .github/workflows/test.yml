@@ -1,0 +1,28 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: The table in burglar.py matches places/
+        run: /usr/bin/python3 scripts/build.py --check
+      - name: Tests
+        run: /usr/bin/python3 -m unittest -v
+      - name: Try to break out of the sandbox
+        run: /usr/bin/python3 scripts/break_out.py
+      - name: The demo
+        run: ./ten-second-burglar --quick

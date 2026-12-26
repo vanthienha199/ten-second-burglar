@@ -1,0 +1,11 @@
+name: npm tokens
+room: Code
+look: text
+at:
+  - '~/.npmrc'
+pattern: '(?m)^[ \t]*//[^=\s]+:_(?:authToken|auth|password)[ \t]*=[ \t]*["'']?(?!["''$])([^\s"'']{8,})'
+count: match
+level: open
+fix: 'npm logout. Log in again only when you publish, or publish from CI with trusted publishing'
+source: https://research.jfrog.com/post/ghostclaw-unmasked/
+by: Ha Le

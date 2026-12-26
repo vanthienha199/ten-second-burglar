@@ -1,0 +1,11 @@
+name: Solana key
+room: Wallets
+look: text
+at:
+  - '~/.config/solana/id.json'
+pattern: '^\s*\[\s*\d+\s*,'
+count: file
+level: open
+fix: 'Keep only small change here. Use a hardware wallet for the rest'
+source: https://research.jfrog.com/post/ghostclaw-unmasked/
+by: Ha Le

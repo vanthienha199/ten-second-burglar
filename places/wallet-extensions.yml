@@ -1,0 +1,11 @@
+name: MetaMask wallets
+room: Wallets
+look: exists
+at:
+  - '~/Library/Application Support/Google/Chrome/*/Local Extension Settings/nkbihfbeogaeaoehlefnkodbefgpgknn'
+  - '~/Library/Application Support/BraveSoftware/Brave-Browser/*/Local Extension Settings/nkbihfbeogaeaoehlefnkodbefgpgknn'
+count: file
+level: passphrase
+fix: 'Your wallet password is the only lock. Make it long and use it nowhere else'
+source: https://www.welivesecurity.com/en/eset-research/deceptivedevelopment-targets-freelance-developers/
+by: Ha Le

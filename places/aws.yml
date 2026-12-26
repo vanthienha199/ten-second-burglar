@@ -1,0 +1,11 @@
+name: AWS keys
+room: Cloud
+look: text
+at:
+  - '~/.aws/credentials'
+pattern: '(?m)^[ \t]*aws_secret_access_key[ \t]*=[ \t]*(\S{8,})'
+count: match
+level: open
+fix: 'Use aws configure sso for keys that run out by themselves, then delete the old key in IAM'
+source: https://github.com/BerriAI/litellm/issues/24512
+by: Ha Le

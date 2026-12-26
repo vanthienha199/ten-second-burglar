@@ -1,0 +1,11 @@
+name: PyPI tokens
+room: Code
+look: text
+at:
+  - '~/.pypirc'
+pattern: '(?m)^[ \t]*password\s*[=:][ \t]*(\S{8,})'
+count: match
+level: open
+fix: 'Delete the file and publish from CI with trusted publishing'
+source: https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem
+by: Ha Le

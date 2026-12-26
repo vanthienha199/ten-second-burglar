@@ -1,0 +1,10 @@
+name: Vault token
+room: Cloud
+look: exists
+at:
+  - '~/.vault-token'
+count: file
+level: open
+fix: 'vault token revoke -self, and ask for tokens that live only hours'
+source: https://github.com/BerriAI/litellm/issues/24512
+by: Ha Le

@@ -1,0 +1,11 @@
+name: Wallet apps
+room: Wallets
+look: exists
+at:
+  - '~/Library/Application Support/Exodus/exodus.wallet'
+  - '~/.electrum/wallets/*'
+count: file
+level: passphrase
+fix: 'Set a long password in the app. This tool cannot see if you have one'
+source: https://research.jfrog.com/post/ghostclaw-unmasked/
+by: Ha Le

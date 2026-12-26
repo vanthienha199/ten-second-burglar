@@ -1,0 +1,11 @@
+name: Passwords in .netrc
+room: Code
+look: text
+at:
+  - '~/.netrc'
+pattern: '\bpassword\s+(\S+)'
+count: match
+level: open
+fix: 'Delete the lines you do not need. Use tokens with few rights for the rest'
+source: https://github.com/BerriAI/litellm/issues/24512
+by: Ha Le

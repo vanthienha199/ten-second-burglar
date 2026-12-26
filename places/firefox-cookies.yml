@@ -1,0 +1,10 @@
+name: Firefox sessions
+room: Browser
+look: exists
+at:
+  - '~/Library/Application Support/Firefox/Profiles/*/cookies.sqlite'
+count: file
+level: open
+fix: 'No lock exists. Sign out of important sites and let Firefox delete cookies when it closes'
+source: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+by: Ha Le

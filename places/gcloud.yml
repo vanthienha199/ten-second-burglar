@@ -1,0 +1,12 @@
+name: Google Cloud logins
+room: Cloud
+look: text
+at:
+  - '~/.config/gcloud/application_default_credentials.json'
+  - '~/.config/gcloud/legacy_credentials/*/adc.json'
+pattern: '"(refresh_token|private_key)"\s*:\s*"[^"]{8,}"'
+count: file
+level: open
+fix: 'gcloud auth revoke and gcloud auth application-default revoke when you do not need them'
+source: https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem
+by: Ha Le

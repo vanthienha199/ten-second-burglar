@@ -1,0 +1,11 @@
+name: Keys in Cursor settings
+room: AI tools
+look: text
+at:
+  - '~/.cursor/mcp.json'
+pattern: '"(?:[A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD)|primaryApiKey)"\s*:\s*"(?!\$\{)([^"]{8,})"|"[Aa]uthorization"\s*:\s*"(?!(?:\w+ )?\$\{)(?:\w+ )?([^"]{8,})"'
+count: match
+level: open
+fix: 'Write ${env:NAME} instead of the key. Use keys with few rights and a spending limit'
+source: https://socket.dev/glossary/infostealer
+by: Ha Le

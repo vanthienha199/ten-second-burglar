@@ -1,0 +1,11 @@
+name: Kubernetes keys
+room: Cloud
+look: text
+at:
+  - '~/.kube/config'
+pattern: '(?m)^[ \t]*(?:client-key-data|token|password):[ \t]*["'']?([^\s"'']{8,})'
+count: match
+level: open
+fix: 'Use the login helper of your cloud (an exec entry) and delete clusters you no longer use'
+source: https://research.jfrog.com/post/ghostclaw-unmasked/
+by: Ha Le

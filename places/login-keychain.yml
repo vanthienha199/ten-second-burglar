@@ -1,0 +1,10 @@
+name: macOS login keychain
+room: Keys
+look: exists
+at:
+  - '~/Library/Keychains/login.keychain-db'
+count: file
+level: system
+fix: 'Your Mac password opens it. Never type that password into a window you did not expect'
+source: https://research.jfrog.com/post/ghostclaw-unmasked/
+by: Ha Le

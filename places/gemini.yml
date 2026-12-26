@@ -1,0 +1,11 @@
+name: Gemini CLI login
+room: AI tools
+look: text
+at:
+  - '~/.gemini/oauth_creds.json'
+pattern: '"refresh_token"\s*:\s*"[^"]{8,}"'
+count: file
+level: open
+fix: 'Delete the file when you do not use the tool. It asks you to sign in again'
+source: https://socket.dev/glossary/infostealer
+by: Ha Le

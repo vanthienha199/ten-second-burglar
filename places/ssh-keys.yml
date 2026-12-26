@@ -1,0 +1,10 @@
+name: SSH keys
+room: Keys
+look: sshkey
+at:
+  - '~/.ssh/*'
+  - '~/.ssh/*/*'
+level: open
+fix: 'Give each key a passphrase: ssh-keygen -p -f KEYFILE, then ssh-add --apple-use-keychain KEYFILE'
+source: https://github.com/BerriAI/litellm/issues/24512
+by: Ha Le

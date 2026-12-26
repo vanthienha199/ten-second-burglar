@@ -1,0 +1,12 @@
+name: Database passwords
+room: Cloud
+look: text
+at:
+  - '~/.pgpass'
+  - '~/.my.cnf'
+pattern: '(?m)^[ \t]*password[ \t]*=[ \t]*["'']?([^\s"'']+)|^[^#:\s]+:[^:\s]*:[^:\n]*:[^:\n]*:(\S+)'
+count: match
+level: open
+fix: 'Use an account with few rights here and type the strong password by hand'
+source: https://github.com/BerriAI/litellm/issues/24512
+by: Ha Le

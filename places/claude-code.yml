@@ -1,0 +1,11 @@
+name: Claude Code login file
+room: AI tools
+look: text
+at:
+  - '~/.claude/.credentials.json'
+pattern: '"(refreshToken|accessToken)"\s*:\s*"[^"]{8,}"'
+count: file
+level: open
+fix: 'On a Mac the login belongs in the Keychain. Run /logout, check that the file is gone, then /login'
+source: https://socket.dev/glossary/infostealer
+by: Ha Le

@@ -1,0 +1,58 @@
+#!/bin/sh
+# ten-second-burglar: starts burglar.py inside the macOS sandbox. This is the whole starter.
+# The rules below begin with "deny everything". No line allows the network, and no line allows writing.
+# If the sandbox does not start, burglar.py never starts either.
+set -eu
+
+RULES='
+(version 1)
+(deny default)
+(allow process-exec (subpath (param "TOOLS")))      ; start Python, and nothing outside this folder
+(allow sysctl-read)                                 ; Python asks for the number of processors
+(allow file-read*)
+(deny file-read*                                    ; places where macOS would ask you for permission
+  (subpath (string-append (param "HOUSE") "/Desktop"))
+  (subpath (string-append (param "HOUSE") "/Documents"))
+  (subpath (string-append (param "HOUSE") "/Downloads"))
+  (subpath (string-append (param "HOUSE") "/Library/Containers"))
+  (subpath (string-append (param "HOUSE") "/Library/Group Containers"))
+  (subpath (string-append (param "HOUSE") "/Library/Mobile Documents")))
+(deny file-read-data (require-all (vnode-type REGULAR-FILE) (require-any      ; may be seen, never opened
+  (subpath (string-append (param "HOUSE") "/Library/Keychains"))
+  (subpath (string-append (param "HOUSE") "/Library/Application Support/Google"))
+  (subpath (string-append (param "HOUSE") "/Library/Application Support/Microsoft Edge"))
+  (subpath (string-append (param "HOUSE") "/Library/Application Support/BraveSoftware"))
+  (subpath (string-append (param "HOUSE") "/Library/Application Support/Firefox"))
+  (subpath (string-append (param "HOUSE") "/Library/Application Support/Arc"))
+  (subpath (string-append (param "HOUSE") "/Library/Application Support/Chromium"))
+  (subpath (string-append (param "HOUSE") "/Library/Application Support/Vivaldi"))
+  (subpath (string-append (param "HOUSE") "/Library/Application Support/com.operasoftware.Opera"))
+  (subpath (string-append (param "HOUSE") "/Library/Application Support/com.operasoftware.OperaGX"))
+  (subpath (string-append (param "HOUSE") "/Library/Safari"))
+  (subpath (string-append (param "HOUSE") "/Library/Cookies"))
+  (subpath (string-append (param "HOUSE") "/Library/Application Support/Exodus"))
+  (subpath (string-append (param "HOUSE") "/.electrum")))))
+(allow file-read* (literal (param "PROGRAM")))      ; burglar.py itself, wherever you keep it
+'
+
+stop() { printf '\n  %s\n\n' "$1" >&2; exit 2; }
+
+[ "$(/usr/bin/uname -s)" = "Darwin" ] || stop "This starter needs macOS, because it uses the macOS sandbox. Nothing was started."
+[ -x /usr/bin/sandbox-exec ] || stop "This Mac has no sandbox-exec, so nothing was started."
+[ "$(/usr/bin/id -u)" -ne 0 ] || stop "Please run this as yourself, without sudo."
+TOOLS=$(/usr/bin/xcode-select -p 2>/dev/null) || stop "This needs Apple's own Python. Get it with: xcode-select --install"
+[ -x "$TOOLS/usr/bin/python3" ] || stop "No python3 in $TOOLS. Get it with: xcode-select --install"
+HOUSE=$(cd "$HOME" && pwd -P) || stop "Your home folder could not be found."
+
+FOLDER=$(cd "$(/usr/bin/dirname "$0")" && pwd -P)
+[ -f "$FOLDER/burglar.py" ] || FOLDER="$HOUSE/.local/share/ten-second-burglar"
+[ -f "$FOLDER/burglar.py" ] || stop "burglar.py must lie next to this file."
+
+# env -i: the program gets an empty environment, so it never sees keys you keep there.
+# -I -S -B: plain Python, no settings of yours, no extra packages, no cache files.
+boxed_python() {
+  exec /usr/bin/env -i HOME="$HOUSE" TERM="${TERM:-dumb}" LC_ALL=en_US.UTF-8 ${NO_COLOR+NO_COLOR=1} ${COLUMNS+COLUMNS="$COLUMNS"} \
+    /usr/bin/sandbox-exec -D HOUSE="$HOUSE" -D TOOLS="$TOOLS" -D PROGRAM="$FOLDER/burglar.py" -p "$RULES" "$TOOLS/usr/bin/python3" "$@"
+}
+( boxed_python -V ) >/dev/null 2>&1 || stop "The macOS sandbox did not start, so nothing was searched. Are you already inside a sandbox, for example in an AI coding tool? Then open a normal terminal."
+boxed_python -I -S -B "$FOLDER/burglar.py" "$@"

@@ -1,0 +1,11 @@
+name: GitHub CLI login
+room: Code
+look: text
+at:
+  - '~/.config/gh/hosts.yml'
+pattern: 'oauth_token:\s*\S{8,}'
+count: file
+level: open
+fix: 'gh auth logout, then gh auth login. New versions keep the token in the Keychain'
+source: https://research.jfrog.com/post/ghostclaw-unmasked/
+by: Ha Le

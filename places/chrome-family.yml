@@ -1,0 +1,15 @@
+name: Chrome, Edge, Brave sessions
+room: Browser
+look: exists
+at:
+  - '~/Library/Application Support/Google/Chrome/*/Cookies'
+  - '~/Library/Application Support/Google/Chrome/*/Network/Cookies'
+  - '~/Library/Application Support/Microsoft Edge/*/Cookies'
+  - '~/Library/Application Support/Microsoft Edge/*/Network/Cookies'
+  - '~/Library/Application Support/BraveSoftware/Brave-Browser/*/Cookies'
+  - '~/Library/Application Support/BraveSoftware/Brave-Browser/*/Network/Cookies'
+count: file
+level: system
+fix: 'macOS asks before another program gets the key. Say no to a question you did not expect'
+source: https://research.jfrog.com/post/ghostclaw-unmasked/
+by: Ha Le

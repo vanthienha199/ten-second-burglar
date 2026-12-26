@@ -1,0 +1,11 @@
+name: Docker registry logins
+room: Cloud
+look: text
+at:
+  - '~/.docker/config.json'
+pattern: '"(?:auth|identitytoken)"\s*:\s*"([^"]{8,})"'
+count: match
+level: open
+fix: 'docker logout, set "credsStore": "osxkeychain" in the same file, then docker login'
+source: https://research.jfrog.com/post/ghostclaw-unmasked/
+by: Ha Le
