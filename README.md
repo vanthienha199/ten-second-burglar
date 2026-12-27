@@ -12,6 +12,8 @@ In 21 seconds:
 
 https://github.com/user-attachments/assets/44e92d66-8224-4cac-baca-f661eb10c94e
 
+If this is useful to you, a star helps other people find it.
+
 ## Try it
 
 You need a Mac with Apple's command line tools. They bring `git` and Python. If you do not have them, run `xcode-select --install` first. Nothing else gets installed. It does not work on Linux or Windows.
