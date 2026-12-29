@@ -30,7 +30,7 @@ git clone https://github.com/vanthienha199/ten-second-burglar && cd ten-second-b
 
 ## 为什么重要
 
-你用 `npm install` 或 `pip install` 启动的任何东西，都能读到你自己能读的文件。2026 年 3 月，一个知名 Python 软件包的一次恶意发布就[收集了 SSH 密钥、云服务密钥和 shell 历史记录](https://github.com/BerriAI/litellm/issues/24512)。这个工具会去看这类位置，但只计数。
+你用 `npm install` 或 `pip install` 启动的任何东西，都能读到你自己能读的文件。任何没有运行在 Apple 应用沙盒里的应用也是一样，除非 macOS 会先征求你的同意，比如“文稿”文件夹。2026 年 3 月，一个知名 Python 软件包的一次恶意发布就[收集了 SSH 密钥、云服务密钥和 shell 历史记录](https://github.com/BerriAI/litellm/issues/24512)。这个工具会去看这类位置，但只计数。
 
 ## 为什么要相信它？
 
@@ -99,6 +99,7 @@ git clone https://github.com/vanthienha199/ten-second-burglar && cd ten-second-b
 - 它分不清密钥是已经失效还是仍然有效，也分不清是测试用的还是真正在用的。
 - 密码短语能防止小偷复制密钥，但在密钥已加载期间，你运行的程序仍然可能使用它。
 - Apple 已把 `sandbox-exec` 标为弃用。我只在 macOS 15.5 上测试过，没有测试 26 和 27。如果沙盒无法启动，就什么都不会运行。
+- macOS 27 会阻止其他程序访问某些应用的数据文件夹，Firefox 就是其中之一（[Mozilla 的说明](https://bugzilla.mozilla.org/show_bug.cgi?id=2068208)）。我没有在那里测试过，所以浏览器和钱包的结果可能不同。
 - 它不能在另一个沙盒里启动，而有些 AI 编程工具正好使用沙盒。请打开普通的终端。
 
 ## 添加一个位置
@@ -114,6 +115,8 @@ git clone https://github.com/vanthienha199/ten-second-burglar && cd ten-second-b
 **一个不联网的工具为什么要导入 `socket`？** 为了那一次必须失败的测试连接。它连接的是一个专门留给示例使用的地址。
 
 **可以在公司的电脑上运行吗？** 请先询问。安全软件可能会报告任何访问这些文件的程序。
+
+**它能告诉我某个应用已经在我的 Mac 上做过什么吗？** 不能。它显示的是现在有什么敞开着。它不知道哪些程序读过这些文件，也不检查任何单个应用。
 
 **有类似的工具吗？** 有。[blastradius](https://github.com/howardhsieh/blastradius) 还支持 Linux 和 Windows，并给每个密钥评级，它的演示动画用的也是假的主目录。[gitleaks](https://github.com/gitleaks/gitleaks) 检查的是代码。这里不同的是沙盒，以及内置的、最先运行的假主目录。
 

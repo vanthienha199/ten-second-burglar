@@ -32,7 +32,7 @@ The demo shows no time, because its pauses are made for watching. `--real` shows
 
 ## Why it matters
 
-Everything you start with `npm install` or `pip install` can read the same files as you. In March 2026 a bad release of a well known Python package [collected SSH keys, cloud keys and shell history](https://github.com/BerriAI/litellm/issues/24512). This tool goes to such places and only counts.
+Everything you start with `npm install` or `pip install` can read the same files as you. The same is true of any app that runs without Apple's App Sandbox, except where macOS asks you first, such as the Documents folder. In March 2026 a bad release of a well known Python package [collected SSH keys, cloud keys and shell history](https://github.com/BerriAI/litellm/issues/24512). This tool goes to such places and only counts.
 
 ## Why should you trust it?
 
@@ -99,6 +99,7 @@ A run took 3 to 5 seconds. After ten seconds it stops looking for `.env` files a
 - It cannot tell an old, dead key from a live one, or a test key from a real one.
 - A passphrase stops a thief from copying a key, but while the key is loaded, programs you run may still use it.
 - Apple calls `sandbox-exec` deprecated. I tested macOS 15.5 only, not 26 or 27. If the box does not start, nothing runs.
+- macOS 27 keeps other programs out of the data folders of some apps, Firefox among them ([Mozilla's note](https://bugzilla.mozilla.org/show_bug.cgi?id=2068208)). I have not tested there, so the browser and wallet results may differ.
 - It does not start inside another sandbox, which some AI coding tools use. Open a normal terminal.
 
 ## Add a place
@@ -114,6 +115,8 @@ One small file with a public report and a fix. [How to](CONTRIBUTING.md#add-a-pl
 **Why does a tool without network import `socket`?** For the one test connection that must fail. It goes to an address reserved for examples.
 
 **Can I run it on a work laptop?** Ask first. Security software may report any program that visits these files.
+
+**Can it tell me what an app already did on my Mac?** No. It shows what lies open now. It does not know which programs read those files, and it does not check any single app.
 
 **Is there something like it?** Yes. [blastradius](https://github.com/howardhsieh/blastradius) also works on Linux and Windows and rates each key, and its demo film uses a fake home too. [gitleaks](https://github.com/gitleaks/gitleaks) searches code. What differs here is the sandbox, and that the fake home is built in and runs first.
 
