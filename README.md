@@ -2,11 +2,13 @@
 
 English · [简体中文](README.zh-CN.md)
 
-**See what one bad package could take from your laptop: it counts the keys that lie open, takes nothing, and says how to lock each one.**
+**See what one bad package could take from your Mac: it counts the keys that lie open, takes nothing, and says how to lock each one.** Mac only.
 
-![The demo: a small burglar walks through the eight rooms of a house. 21 things lie open in the made-up home, and 2 after the fixes](assets/demo.gif)
+In March 2026 a bad release of a well known Python package [collected SSH keys, cloud keys and shell history](https://github.com/BerriAI/litellm/issues/24512). [gitleaks](https://github.com/gitleaks/gitleaks) looks for keys in code. This counts the keys that lie open on your Mac for any package you install.
 
-The picture is the real program with its built-in made-up home and fake keys, recorded by [scripts/demo.py](scripts/demo.py). Check it on your Mac: the run ends with 21 things open before the fixes and 2 after.
+![A house with eight rooms, drawn in a terminal. In this made-up home 21 things lie open and 4 are locked](assets/hero.png)
+
+The picture is the real program with its built-in made-up home and fake keys. Check it on your Mac: the run ends with 21 things open before the fixes and 2 after.
 
 In 21 seconds:
 
@@ -22,7 +24,9 @@ You need a Mac with Apple's command line tools. They bring `git` and Python. If 
 git clone https://github.com/vanthienha199/ten-second-burglar && cd ten-second-burglar && ./ten-second-burglar
 ```
 
-This looks at none of your files. When you trust it:
+![The demo: a small burglar walks through the eight rooms of the house. 21 things lie open in the made-up home, and 2 after the fixes](assets/demo.gif)
+
+That is the demo, recorded by [scripts/demo.py](scripts/demo.py). It looks at none of your files. When you trust it:
 
 ```bash
 ./ten-second-burglar --real
@@ -30,9 +34,11 @@ This looks at none of your files. When you trust it:
 
 The demo shows no time, because its pauses are made for watching. `--real` shows a measured clock.
 
+Run it again after each new tool you install: [`--before`](#use) shows what changed.
+
 ## Why it matters
 
-Everything you start with `npm install` or `pip install` can read the same files as you. The same is true of any app that runs without Apple's App Sandbox, except where macOS asks you first, such as the Documents folder. In March 2026 a bad release of a well known Python package [collected SSH keys, cloud keys and shell history](https://github.com/BerriAI/litellm/issues/24512). This tool goes to such places and only counts.
+Everything you start with `npm install` or `pip install` can read the same files as you. The same is true of any app that runs without Apple's App Sandbox, except where macOS asks you first, such as the Documents folder. This tool goes to such places and only counts.
 
 ## Why should you trust it?
 
@@ -64,11 +70,13 @@ So: no network, no file writes, and no other programs except Apple's developer t
 | `... --real --before before.json` | Show what changed since then |
 | `... --places` | Every place, how it is read, and who reported it |
 
+Fix one thing, run it again, and go on until nothing is open that you do not accept.
+
 `./install.sh` is optional. It copies the two files into `~/.local`, and `./install.sh --remove` deletes them.
 
 ## What it reads
 
-29 places in eight rooms: SSH keys, tokens for npm, PyPI, Git and GitHub, cloud and database logins, AI tool logins, `.env` files, shell files, browsers and wallets. Each one has a small file in [places/](places) with a link to a public report that names the place, a file in it, or its program.
+29 places in eight rooms: SSH keys, tokens for npm, PyPI, Git and GitHub, cloud and database logins, logins and settings of AI tools (Claude Code, Codex, Cursor, Gemini CLI), `.env` files, shell files, browsers and wallets. Each one has a small file in [places/](places) with a link to a public report that names the place, a file in it, or its program.
 
 - **Text files** such as `.env` are opened. The program must see a secret to count it, and drops it right after.
 - **SSH keys:** only the first 120 bytes. In today's key format the secret part starts later.
@@ -121,6 +129,10 @@ One small file with a public report and a fix. [How to](CONTRIBUTING.md#add-a-pl
 **Is there something like it?** Yes. [blastradius](https://github.com/howardhsieh/blastradius) also works on Linux and Windows and rates each key, and its demo film uses a fake home too. [gitleaks](https://github.com/gitleaks/gitleaks) searches code. What differs here is the sandbox, and that the fake home is built in and runs first.
 
 **Was AI used to build it?** Yes. One more reason to attack the box yourself.
+
+## Its sister
+
+[nosy-neighbor](https://github.com/vanthienha199/nosy-neighbor) shows what a program can learn about you and the same Mac before macOS asks you anything.
 
 ## License
 

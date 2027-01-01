@@ -2,15 +2,17 @@
 
 [English](README.md) · 简体中文
 
-> **翻译说明：** 本页是英文 [README](README.md) 的中文翻译，对应 0.1.0 版（2026-12-25），还没有经过中文母语读者校对。如果两处内容不一致，请以英文版为准。程序的输出和图片目前只有英文。发现翻译问题，欢迎[提 issue](https://github.com/vanthienha199/ten-second-burglar/issues)。
+> **翻译说明：** 本页是英文 [README](README.md) 的中文翻译，对应 0.1.1 版（2027-01-01），还没有经过中文母语读者校对。如果两处内容不一致，请以英文版为准。程序的输出和图片目前只有英文。发现翻译问题，欢迎[提 issue](https://github.com/vanthienha199/ten-second-burglar/issues)。
 >
-> *This page is a translation of the English README (version 0.1.0, 2026-12-25). A native reader should still check it. Where the two differ, the English page counts.*
+> *This page is a translation of the English README (version 0.1.1, 2027-01-01). A native reader should still check it. Where the two differ, the English page counts.*
 
-**看看一个恶意软件包能从你的电脑里拿走什么。它只清点敞开着的密钥，什么都不拿，并告诉你每一处怎么锁好。仅支持 macOS。**
+**看看一个恶意软件包能从你的 Mac 里拿走什么。它只清点敞开着的密钥，什么都不拿，并告诉你每一处怎么锁好。仅支持 macOS。**
 
-![演示：一个小盗贼走过一座房子的八个房间。在这个虚构的主目录里，有 21 样东西敞开着，修复之后剩 2 样](assets/demo.gif)
+2026 年 3 月，一个知名 Python 软件包的一次恶意发布[收集了 SSH 密钥、云服务密钥和 shell 历史记录](https://github.com/BerriAI/litellm/issues/24512)。[gitleaks](https://github.com/gitleaks/gitleaks) 在代码里查找密钥。这个工具清点的是：你的 Mac 上有哪些密钥，对你安装的任何软件包都敞开着。
 
-图中是真实的程序在运行，用的是内置的虚构主目录和假密钥，由 [scripts/demo.py](scripts/demo.py) 录制。你可以在自己的 Mac 上核对：修复前敞开着 21 样东西，修复后剩 2 样。
+![终端里画出的一座房子，有八个房间。在这个虚构的主目录里，21 样东西敞开着，4 样锁着](assets/hero.png)
+
+图中是真实的程序，用的是内置的虚构主目录和假密钥。你可以在自己的 Mac 上核对：修复前敞开着 21 样东西，修复后剩 2 样。
 
 ## 试一试
 
@@ -20,7 +22,9 @@
 git clone https://github.com/vanthienha199/ten-second-burglar && cd ten-second-burglar && ./ten-second-burglar
 ```
 
-这一步不会看你的任何文件。等你信任它之后，再运行：
+![演示：一个小盗贼走过这座房子的八个房间。在这个虚构的主目录里，有 21 样东西敞开着，修复之后剩 2 样](assets/demo.gif)
+
+这就是演示，由 [scripts/demo.py](scripts/demo.py) 录制。它不会看你的任何文件。等你信任它之后，再运行：
 
 ```bash
 ./ten-second-burglar --real
@@ -28,9 +32,11 @@ git clone https://github.com/vanthienha199/ten-second-burglar && cd ten-second-b
 
 演示里不显示时间，因为其中的停顿只是为了方便观看。`--real` 会显示实际测得的时间。
 
+每次安装新工具之后，再运行一次：[`--before`](#用法) 会显示有什么变化。
+
 ## 为什么重要
 
-你用 `npm install` 或 `pip install` 启动的任何东西，都能读到你自己能读的文件。任何没有运行在 Apple 应用沙盒里的应用也是一样，除非 macOS 会先征求你的同意，比如“文稿”文件夹。2026 年 3 月，一个知名 Python 软件包的一次恶意发布就[收集了 SSH 密钥、云服务密钥和 shell 历史记录](https://github.com/BerriAI/litellm/issues/24512)。这个工具会去看这类位置，但只计数。
+你用 `npm install` 或 `pip install` 启动的任何东西，都能读到你自己能读的文件。任何没有运行在 Apple 应用沙盒里的应用也是一样，除非 macOS 会先征求你的同意，比如“文稿”文件夹。这个工具会去看这类位置，但只计数。
 
 ## 为什么要相信它？
 
@@ -64,11 +70,13 @@ git clone https://github.com/vanthienha199/ten-second-burglar && cd ten-second-b
 | `... --real --before before.json` | 显示和当时相比有什么变化 |
 | `... --places` | 列出每个位置、读取方式，以及是谁报告的 |
 
+修好一处，再运行一次，直到没有你不能接受的东西还敞开着。
+
 `./install.sh` 是可选的。它把两个文件复制到 `~/.local`，`./install.sh --remove` 会删除它们。
 
 ## 它读取什么
 
-八个房间，共 29 个位置：SSH 密钥，npm、PyPI、Git 和 GitHub 的令牌，云服务和数据库的登录信息，AI 工具的登录信息，`.env` 文件，shell 文件，浏览器和钱包。每个位置在 [places/](places) 里都有一个小文件，并附有一份公开报告的链接，报告提到了该位置、其中的某个文件，或使用它的程序。
+八个房间，共 29 个位置：SSH 密钥，npm、PyPI、Git 和 GitHub 的令牌，云服务和数据库的登录信息，AI 工具（Claude Code、Codex、Cursor、Gemini CLI）的登录信息和设置，`.env` 文件，shell 文件，浏览器和钱包。每个位置在 [places/](places) 里都有一个小文件，并附有一份公开报告的链接，报告提到了该位置、其中的某个文件，或使用它的程序。
 
 - **文本文件**（例如 `.env`）会被打开。程序必须看到密钥才能计数，看完立即丢弃。
 - **SSH 密钥：** 只读前 120 个字节。在现在的密钥格式里，秘密部分在更后面。
@@ -121,6 +129,10 @@ git clone https://github.com/vanthienha199/ten-second-burglar && cd ten-second-b
 **有类似的工具吗？** 有。[blastradius](https://github.com/howardhsieh/blastradius) 还支持 Linux 和 Windows，并给每个密钥评级，它的演示动画用的也是假的主目录。[gitleaks](https://github.com/gitleaks/gitleaks) 检查的是代码。这里不同的是沙盒，以及内置的、最先运行的假主目录。
 
 **开发时用了 AI 吗？** 用了。这也是你应该亲自攻击沙盒的又一个理由。
+
+## 姐妹项目
+
+[nosy-neighbor](https://github.com/vanthienha199/nosy-neighbor) 显示的是：在 macOS 询问你之前，一个程序能了解到关于你和同一台 Mac 的哪些信息。
 
 ## 许可证
 

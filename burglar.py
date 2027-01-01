@@ -26,7 +26,7 @@ import sys
 import textwrap
 import time
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 TEN_SECONDS = 10.0
 BIG = 8 * 1024 * 1024     # read at most this much of one file
 SSH_HEAD = 120            # read only this much of an SSH key: today's format has its secret part further back
